@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tria Bioscience — Brand Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── TOKENS — TRIA BIOSCIENCE ───────────────────────────────────────
+       Canvas: deep space navy  ≠  TodoCann forest green
+       Accent: amber gold       ≠  TodoCann mint/red/blue
+       Display: Syne 800        ≠  TodoCann Neue Haas Grotesk
+       Body:   Outfit 400
+       Logo:   crystal prism    ≠  TodoCann trichome
+       TodoCann palette: collab section + RGB stripe only
+    ─────────────────────────────────────────────────────────────────── */
+    :root {
+      --canvas:           #080E1C;
+      --canvas-mid:       #0D1628;
+      --canvas-high:      #141E36;
+
+      --amber:            #C8890E;
+      --amber-bright:     #E09C16;
+      --amber-glow:       rgba(200, 137, 14, 0.22);
+      --amber-dim:        rgba(200, 137, 14, 0.10);
+      --amber-border:     rgba(200, 137, 14, 0.20);
+
+      --cream:            #F3EFE7;
+      --cream-dim:        #E2DBD0;
+      --cream-ink:        #18120C;
+      --cream-muted:      rgba(55, 42, 24, 0.50);
+
+      --text-light:       #E8E1D1;
+      --text-muted:       rgba(208, 196, 172, 0.50);
+      --text-hi:          rgba(208, 196, 172, 0.75);
+
+      /* TodoCann partner palette — partner-only use */
+      --tc-green:         #00C389;
+      --tc-blue:          #009CDE;
+      --tc-red:           #E4002B;
+
+      --shadow-card:      0 28px 80px rgba(0,0,0,0.58), 0 6px 20px rgba(0,0,0,0.32);
+      --shadow-amber:     0 0 80px rgba(200, 137, 14, 0.22);
+      --shadow-btn:       0 14px 40px rgba(200, 137, 14, 0.36);
+
+      --radius-sm:        14px;
+      --radius-md:        22px;
+      --radius-lg:        36px;
+      --radius-xl:        48px;
+      --radius-full:      9999px;
+
+      --ease-spring:      cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-out:         cubic-bezier(0, 0, 0.2, 1);
+
+      --font:             "Outfit", system-ui, sans-serif;
+      --font-display:     "Syne", system-ui, sans-serif;
+    }
+
+    /* ─── RESET ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--canvas);
+      color: var(--text-light);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ─── GRAIN (fixed pseudo, GPU-safe) ────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* ─── BG BLOBS (amber + indigo + copper) ───────────────────────── */
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(130px);
+      animation: drift 22s ease-in-out infinite;
+    }
+
+    .blob-1 {
+      width: 720px; height: 720px;
+      background: radial-gradient(circle, rgba(200,137,14,0.24) 0%, transparent 68%);
+      top: -18%; right: 18%;
+      animation-delay: 0s;
+    }
+
+    .blob-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(90,80,200,0.12) 0%, transparent 70%);
+      top: 44%; left: -8%;
+      animation-delay: -8s;
+      animation-duration: 26s;
+    }
+
+    .blob-3 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(210,95,20,0.10) 0%, transparent 70%);
+      bottom: 4%; right: 9%;
+      animation-delay: -15s;
+      animation-duration: 30s;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33%       { transform: translate(-30px,46px) scale(1.06); }
+      66%       { transform: translate(38px,-24px) scale(0.95); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob { animation: none; }
+      .reveal { transition: none !important; }
+      .eyebrow-pulse, .badge-dot, .prism-shimmer { animation: none !important; }
+    }
+
+    /* ─── PRISM SHIMMER ANIMATION ──────────────────────────────────── */
+    @keyframes prism-sweep {
+      0%, 100% { opacity: 0; }
+      35%, 65% { opacity: 0.28; }
+    }
+
+    @keyframes prism-glow {
+      0%, 100% { filter: drop-shadow(0 2px 22px rgba(200,137,14,0.42)); }
+      50%       { filter: drop-shadow(0 2px 34px rgba(224,156,22,0.65)); }
+    }
+
+    .prism-shimmer {
+      animation: prism-sweep 4.5s ease-in-out infinite;
+    }
+
+    .logo-symbol-3d {
+      animation: prism-glow 5s ease-in-out infinite;
+    }
+
+    /* ─── NAV ───────────────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 1.4rem 2rem;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      background: rgba(8,14,28,0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-full);
+      padding: 0.45rem 0.45rem 0.45rem 1.4rem;
+      box-shadow: 0 4px 28px rgba(0,0,0,0.42), 0 0 0 1px rgba(200,137,14,0.05);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+    }
+
+    .nav-symbol { width: 28px; height: 28px; color: var(--amber); flex-shrink: 0; }
+
+    .nav-wordmark { display: flex; flex-direction: column; line-height: 1; }
+
+    .nav-wordmark-top {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.10em;
+      color: var(--text-light);
+    }
+
+    .nav-wordmark-sub {
+      font-family: var(--font);
+      font-size: 0.54rem;
+      font-weight: 300;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 350ms var(--ease-out);
+    }
+
+    .nav-links a:hover { color: var(--text-light); }
+
+    .nav-cta {
+      display: inline-block;
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--canvas);
+      background: var(--amber);
+      padding: 0.52rem 1.2rem;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: background 400ms var(--ease-out), transform 400ms var(--ease-spring);
+    }
+
+    .nav-cta:hover { background: var(--amber-bright); transform: translateY(-1px); }
+
+    @media (max-width: 768px) { .nav-links { display: none; } }
+
+    /* ─── HERO ──────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 5rem);
+      min-height: 100dvh;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    /* Reveal base */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 800ms var(--ease-spring), transform 800ms var(--ease-spring);
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 80ms; }
+    .delay-2 { transition-delay: 160ms; }
+    .delay-3 { transition-delay: 240ms; }
+    .delay-4 { transition-delay: 340ms; }
+    .delay-5 { transition-delay: 440ms; }
+
+    .hero-left { padding-top: 8rem; padding-bottom: 5rem; }
+    @media (max-width: 900px) { .hero-left { padding-bottom: 0; } }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--amber-dim);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-full);
+      padding: 0.35rem 0.95rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .eyebrow-pulse {
+      width: 5px; height: 5px;
+      background: var(--amber);
+      border-radius: 50%;
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.35; transform: scale(0.6); }
+    }
+
+    .eyebrow-label {
+      font-family: var(--font);
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+    }
+
+    .headline {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 7vw, 6.5rem);
+      font-weight: 800;
+      line-height: 0.90;
+      letter-spacing: -0.025em;
+      color: #ECE5D0;
+      margin-bottom: 0.25em;
+    }
+
+    .headline .accent { color: var(--amber); }
+
+    .sub-brand {
+      font-family: var(--font);
+      font-size: clamp(0.72rem, 1.3vw, 0.88rem);
+      font-weight: 300;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2.4rem;
+    }
+
+    .desc {
+      font-family: var(--font);
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.72;
+      color: var(--text-hi);
+      max-width: 42ch;
+      margin-bottom: 2.8rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-family: var(--font);
+      font-size: 0.62rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--amber);
+      color: var(--canvas);
+      font-family: var(--font);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.9rem 1.1rem 0.9rem 1.6rem;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 500ms var(--ease-out), transform 500ms var(--ease-spring), box-shadow 500ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-bright);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-icon-circle {
+      width: 30px; height: 30px;
+      background: rgba(8,14,28,0.20);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 450ms var(--ease-spring);
+    }
+
+    .btn-primary:hover .btn-icon-circle { transform: translate(2px,-2px) scale(1.08); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text-hi);
+      font-family: var(--font);
+      font-size: 0.88rem;
+      font-weight: 400;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 300ms var(--ease-out);
+    }
+
+    .btn-ghost:hover { color: var(--text-light); }
+
+    /* ─── HERO CARD (double-bezel + 3D perspective) ─────────────────── */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 8rem;
+      padding-bottom: 5rem;
+      position: relative;
+      perspective: 900px;
+    }
+
+    @media (max-width: 900px) { .hero-right { padding-top: 0; padding-bottom: 5rem; } }
+
+    .card-bezel {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: var(--amber-dim);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-xl);
+      padding: 5px;
+      box-shadow: var(--shadow-card), var(--shadow-amber);
+      transform: perspective(900px) rotateX(2deg) rotateY(-3deg);
+      transition: transform 700ms var(--ease-spring), box-shadow 700ms var(--ease-spring);
+    }
+
+    .hero-right:hover .card-bezel {
+      transform: perspective(900px) rotateX(-1deg) rotateY(1deg) translateY(-8px);
+      box-shadow: var(--shadow-card), 0 0 100px rgba(200,137,14,0.28);
+    }
+
+    .card-body {
+      background: linear-gradient(158deg, rgba(20,30,54,0.98) 0%, rgba(8,14,28,1) 100%);
+      border-radius: calc(var(--radius-xl) - 5px);
+      border: 1px solid rgba(200,137,14,0.07);
+      padding: 2.25rem 2.25rem 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-body::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -25%;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(200,137,14,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .card-meta {
+      font-family: var(--font);
+      font-size: 0.62rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-bottom: 1.6rem;
+    }
+
+    .logo-block { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 2rem; }
+
+    .logo-symbol-wrap {
+      width: 72px; height: 72px;
+      flex-shrink: 0;
+      transform: perspective(180px) rotateY(14deg) rotateX(-5deg);
+    }
+
+    .logo-text-block { display: flex; flex-direction: column; }
+
+    .logo-wordmark {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ECE5D0;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .logo-sub {
+      font-family: var(--font);
+      font-size: 0.58rem;
+      font-weight: 300;
+      letter-spacing: 0.30em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(200,137,14,0.22) 40%, rgba(200,137,14,0.22) 60%, transparent 100%);
+      margin: 1.6rem 0;
+    }
+
+    .section-label {
+      font-family: var(--font);
+      font-size: 0.6rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .swatches { display: flex; gap: 0.65rem; align-items: flex-start; margin-bottom: 1.75rem; flex-wrap: wrap; }
+    .swatch-item { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+    .swatch-block { width: 38px; height: 38px; border-radius: 10px; }
+    .swatch-name {
+      font-family: var(--font);
+      font-size: 0.52rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .type-scale { display: flex; flex-direction: column; gap: 0.55rem; }
+    .type-row { display: flex; align-items: baseline; gap: 0.8rem; }
+    .type-role {
+      font-family: var(--font);
+      font-size: 0.54rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      width: 52px;
+      flex-shrink: 0;
+    }
+    .t-display { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: #ECE5D0; letter-spacing: -0.02em; line-height: 1; }
+    .t-body    { font-family: var(--font); font-size: 0.9rem; font-weight: 400; color: rgba(208,196,172,0.72); }
+    .t-label   { font-family: var(--font); font-size: 0.64rem; font-weight: 300; letter-spacing: 0.12em; color: rgba(208,196,172,0.42); text-transform: uppercase; }
+
+    .rgb-stripe {
+      height: 3px;
+      width: 100%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, var(--tc-blue) 0%, var(--tc-red) 50%, var(--tc-green) 100%);
+      margin-top: 1.8rem;
+    }
+
+    .rgb-stripe-label {
+      font-family: var(--font);
+      font-size: 0.52rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .card-badge {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(8,14,28,0.95);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-full);
+      padding: 0.38rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      white-space: nowrap;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.32);
+    }
+
+    .badge-dot {
+      width: 5px; height: 5px;
+      background: var(--amber);
+      border-radius: 50%;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .badge-text {
+      font-family: var(--font);
+      font-size: 0.63rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--text-hi);
+    }
+
+    /* ─── COLLAB SECTION (Adidas × LEGO treatment) ──────────────────── */
+    .collab-section {
+      position: relative;
+      z-index: 2;
+      background: var(--cream);
+      padding: clamp(5.5rem, 12vw, 9rem) clamp(1.5rem, 5vw, 5rem);
+      overflow: hidden;
+    }
+
+    .collab-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 150px 150px;
+      pointer-events: none;
+    }
+
+    .collab-eyebrow {
+      text-align: center;
+      font-family: var(--font);
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.26em;
+      color: var(--cream-muted);
+      margin-bottom: 3.5rem;
+    }
+
+    .collab-marks {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .collab-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .collab-symbol { width: 82px; height: 82px; }
+
+    .collab-brand-name {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--cream-ink);
+      line-height: 1;
+    }
+
+    .collab-brand-sub {
+      font-family: var(--font);
+      font-size: 0.58rem;
+      font-weight: 300;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+    }
+
+    .collab-sep {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 300;
+      color: var(--cream-dim);
+      line-height: 1;
+      user-select: none;
+      flex-shrink: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .collab-divider-line {
+      width: 1px;
+      height: 80px;
+      background: var(--cream-dim);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) { .collab-divider-line { display: none; } }
+
+    .collab-desc {
+      text-align: center;
+      font-family: var(--font);
+      font-size: clamp(0.94rem, 2vw, 1.1rem);
+      font-weight: 400;
+      line-height: 1.72;
+      color: rgba(55,42,24,0.58);
+      max-width: 50ch;
+      margin: 0 auto 2.5rem;
+    }
+
+    .collab-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .collab-tag-line { width: 40px; height: 1px; background: var(--cream-dim); }
+
+    .collab-tag-text {
+      font-family: var(--font);
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--cream-muted);
+    }
+
+    /* ─── BRAND SYSTEM SECTION ──────────────────────────────────────── */
+    .brand-system {
+      position: relative;
+      z-index: 1;
+      padding: clamp(5rem, 12vw, 9rem) clamp(1.5rem, 5vw, 5rem);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .system-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .system-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 0.92;
+      color: #ECE5D0;
+    }
+
+    .system-desc {
+      font-family: var(--font);
+      font-size: 0.94rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 38ch;
+    }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 700px) { .token-grid { grid-template-columns: 1fr; } }
+
+    .token-card {
+      background: rgba(20,30,54,0.62);
+      border: 1px solid rgba(200,137,14,0.10);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    .token-card-wide { grid-column: span 2; }
+    @media (max-width: 700px) { .token-card-wide { grid-column: span 1; } }
+
+    .token-card-title {
+      font-family: var(--font);
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      margin-bottom: 1.4rem;
+    }
+
+    .color-row { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem; }
+
+    .color-chip { width: 40px; height: 40px; border-radius: var(--radius-sm); flex-shrink: 0; }
+
+    .color-info { display: flex; flex-direction: column; gap: 0.15rem; }
+
+    .color-name { font-family: var(--font); font-size: 0.78rem; font-weight: 500; color: var(--text-light); }
+
+    .color-hex { font-family: var(--font); font-size: 0.64rem; font-weight: 300; color: var(--text-muted); }
+
+    .type-showcase { display: flex; flex-direction: column; gap: 1rem; }
+
+    .type-item { display: flex; flex-direction: column; gap: 0.15rem; }
+
+    .type-sample-display {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ECE5D0;
+      line-height: 1;
+    }
+
+    .type-sample-body {
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-hi);
+      line-height: 1.55;
+    }
+
+    .type-meta {
+      font-family: var(--font);
+      font-size: 0.58rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      margin-bottom: 0.4rem;
+    }
+
+    .partner-palette { display: flex; gap: 0.6rem; margin-bottom: 0.8rem; }
+
+    .partner-chip { flex: 1; height: 34px; border-radius: var(--radius-sm); }
+
+    .partner-note {
+      font-family: var(--font);
+      font-size: 0.72rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* ─── TAGLINE ───────────────────────────────────────────────────── */
+    .tagline-section {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: clamp(4rem, 10vw, 7rem) clamp(1.5rem, 5vw, 5rem);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .tagline-eyebrow {
+      font-family: var(--font);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .tagline-body {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.2vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: rgba(208,196,172,0.48);
+    }
+
+    .tagline-body strong { font-weight: 800; color: #ECE5D0; }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────── */
+    .footer {
+      position: relative;
+      z-index: 1;
+      padding: 2.5rem clamp(1.5rem, 5vw, 5rem) 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(200,137,14,0.08);
+    }
+
+    .footer-brand { display: flex; align-items: center; gap: 0.7rem; }
+
+    .footer-symbol { width: 22px; height: 22px; color: var(--amber); opacity: 0.7; }
+
+    .footer-name {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .footer-copy {
+      font-family: var(--font);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* RGB stripe — TodoCann family marker, footer only */
+    .footer-stripe {
+      position: relative;
+      z-index: 1;
+      height: 3px;
+      background: linear-gradient(90deg, var(--tc-blue) 0%, var(--tc-red) 50%, var(--tc-green) 100%);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- NAV ─────────────────────────────────────────────────────────── -->
+  <nav class="nav" aria-label="Navegação principal">
+    <div class="nav-pill">
+      <a href="#" class="nav-logo" aria-label="Tria Bioscience">
+        <!-- NAV LOGO: outline (mono) — legível a 28px -->
+        <svg class="nav-symbol" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+          <path d="M50 14 L85 71 L15 71 Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="14" r="6.5" fill="currentColor"/>
+          <circle cx="85" cy="71" r="6.5" fill="currentColor"/>
+          <circle cx="15" cy="71" r="6.5" fill="currentColor"/>
+          <circle cx="50" cy="52" r="3.8" fill="currentColor" opacity="0.55"/>
+        </svg>
+        <div class="nav-wordmark">
+          <span class="nav-wordmark-top">TRIA</span>
+          <span class="nav-wordmark-sub">Bioscience</span>
+        </div>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#">Pacientes</a></li>
+        <li><a href="#">Profissionais</a></li>
+        <li><a href="#">Produtos</a></li>
+        <li><a href="#">Sobre</a></li>
+      </ul>
+      <a href="#" class="nav-cta">Contato</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO ──────────────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-headline">
+      <div class="hero-left">
+        <div class="eyebrow reveal delay-1">
+          <span class="eyebrow-pulse" aria-hidden="true"></span>
+          <span class="eyebrow-label">Cannabis Medicinal · Brasil</span>
+        </div>
+
+        <h1 class="headline reveal delay-2" id="hero-headline">
+          CIÊNCIA<br>
+          QUE <span class="accent">CURA.</span><br>
+          CULTURA<br>
+          QUE <span class="accent">MOVE.</span>
+        </h1>
+
+        <p class="sub-brand reveal delay-3">Tria Bioscience · Parceiro Oficial TodoCann · BR</p>
+
+        <p class="desc reveal delay-3">
+          Acesso consciente ao cannabis medicinal no Brasil.
+          Protocolos clínicos baseados em evidência, com a expertise
+          de quem já transformou milhares de vidas no Paraguai.
+        </p>
+
+        <div class="stats reveal delay-4">
+          <div>
+            <span class="stat-num">+4k</span>
+            <span class="stat-label">Pacientes<br>atendidos</span>
+          </div>
+          <div>
+            <span class="stat-num">35+</span>
+            <span class="stat-label">Indicações<br>clínicas</span>
+          </div>
+          <div>
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Produtos<br>regulados</span>
+          </div>
+        </div>
+
+        <div class="cta-group reveal delay-5">
+          <a href="#" class="btn-primary">
+            Saber mais
+            <span class="btn-icon-circle" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <path d="M2.5 10.5L10.5 2.5M10.5 2.5H4.5M10.5 2.5V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+          <a href="#collab" class="btn-ghost">
+            Nossa parceria
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 2.5v9M3 8.5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- BRAND CARD (double-bezel + 3D perspective tilt) -->
+      <div class="hero-right reveal delay-3">
+        <div class="card-bezel">
+          <div class="card-body">
+            <p class="card-meta">Identidade Visual — Sistema de Marca</p>
+
+            <div class="logo-block">
+              <!-- HERO CARD LOGO: crystal prism (gradient facets, 3D perspective) -->
+              <div class="logo-symbol-wrap">
+                <svg class="logo-symbol-3d" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <!-- Right face: brightest (light from upper-right) -->
+                    <linearGradient id="face-r" x1="67" y1="14" x2="50" y2="71" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#E8AA22"/>
+                      <stop offset="100%" stop-color="#A07010"/>
+                    </linearGradient>
+                    <!-- Left face: partially lit -->
+                    <linearGradient id="face-l" x1="32" y1="14" x2="33" y2="71" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#C8890E"/>
+                      <stop offset="100%" stop-color="#7A5208"/>
+                    </linearGradient>
+                    <!-- Bottom face: shadow -->
+                    <linearGradient id="face-b" x1="50" y1="52" x2="50" y2="71" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#8A5A08"/>
+                      <stop offset="100%" stop-color="#4A3204"/>
+                    </linearGradient>
+                    <!-- Top-right edge highlight -->
+                    <linearGradient id="edge-hi" x1="50" y1="14" x2="85" y2="71" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="rgba(255,220,120,0.90)"/>
+                      <stop offset="100%" stop-color="rgba(200,140,40,0.20)"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- ── 3 PRISM FACES ── -->
+                  <polygon points="50,14 85,71 50,52" fill="url(#face-r)"/>
+                  <polygon points="50,14 15,71 50,52" fill="url(#face-l)"/>
+                  <polygon points="15,71 85,71 50,52" fill="url(#face-b)"/>
+
+                  <!-- ── SHIMMER OVERLAY (light pulse on bright face) ── -->
+                  <polygon class="prism-shimmer" points="50,14 85,71 50,52" fill="rgba(255,240,180,1)"/>
+
+                  <!-- ── EDGE HIGHLIGHTS ── -->
+                  <line x1="50" y1="14" x2="85" y2="71" stroke="url(#edge-hi)" stroke-width="1.4"/>
+                  <line x1="50" y1="14" x2="15" y2="71" stroke="rgba(210,155,60,0.35)" stroke-width="0.9"/>
+                  <line x1="15" y1="71" x2="85" y2="71" stroke="rgba(40,18,0,0.55)" stroke-width="0.8"/>
+
+                  <!-- ── INNER RIDGE LINES (facet edges from centroid) ── -->
+                  <line x1="50" y1="52" x2="50" y2="14" stroke="rgba(245,205,110,0.22)" stroke-width="0.8"/>
+                  <line x1="50" y1="52" x2="85" y2="71" stroke="rgba(0,0,0,0.30)" stroke-width="0.8"/>
+                  <line x1="50" y1="52" x2="15" y2="71" stroke="rgba(0,0,0,0.22)" stroke-width="0.8"/>
+
+                  <!-- ── VERTEX NODES ── -->
+                  <circle cx="50" cy="14" r="6" fill="#F2BC30"/>
+                  <circle cx="50" cy="14" r="3" fill="rgba(255,248,210,0.55)"/>
+                  <circle cx="85" cy="71" r="5.5" fill="#A87210"/>
+                  <circle cx="15" cy="71" r="5.5" fill="#B87E12"/>
+
+                  <!-- ── NUCLEUS (center focal point) ── -->
+                  <circle cx="50" cy="52" r="3.5" fill="#E8A820"/>
+                  <circle cx="50" cy="52" r="1.6" fill="rgba(255,245,190,0.82)"/>
+                </svg>
+              </div>
+              <div class="logo-text-block">
+                <span class="logo-wordmark">TRIA</span>
+                <span class="logo-sub">Bioscience</span>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="section-label">Paleta Tria</p>
+            <div class="swatches">
+              <div class="swatch-item">
+                <div class="swatch-block" style="background:#080E1C; outline:1px solid rgba(200,137,14,0.25)"></div>
+                <span class="swatch-name">Canvas</span>
+              </div>
+              <div class="swatch-item">
+                <div class="swatch-block" style="background:#C8890E"></div>
+                <span class="swatch-name">Âmbar</span>
+              </div>
+              <div class="swatch-item">
+                <div class="swatch-block" style="background:#E09C16"></div>
+                <span class="swatch-name">Gold</span>
+              </div>
+              <div class="swatch-item">
+                <div class="swatch-block" style="background:#F3EFE7; outline:1px solid rgba(200,137,14,0.18)"></div>
+                <span class="swatch-name">Cream</span>
+              </div>
+              <div class="swatch-item">
+                <div class="swatch-block" style="background:#ECE5D0; outline:1px solid rgba(200,137,14,0.12)"></div>
+                <span class="swatch-name">Off-White</span>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="section-label">Tipografia</p>
+            <div class="type-scale">
+              <div class="type-row">
+                <span class="type-role">Display</span>
+                <span class="t-display">Syne</span>
+              </div>
+              <div class="type-row">
+                <span class="type-role">Body</span>
+                <span class="t-body">Outfit Regular</span>
+              </div>
+              <div class="type-row">
+                <span class="type-role">Label</span>
+                <span class="t-label">Outfit Light</span>
+              </div>
+            </div>
+
+            <div class="rgb-stripe" title="Família TodoCann"></div>
+            <p class="rgb-stripe-label">Família TodoCann</p>
+          </div>
+
+          <div class="card-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span class="badge-text">Powered by TodoCann · Paraguai</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLAB SECTION — TRIA × TodoCann (Adidas × LEGO reference) ── -->
+    <section class="collab-section" id="collab" aria-label="Parceria TRIA × TodoCann">
+      <p class="collab-eyebrow reveal">Parceria Exclusiva · Mercado Brasileiro</p>
+
+      <div class="collab-marks reveal delay-1">
+
+        <!-- Tria: prism logo in dark (cream context) -->
+        <div class="collab-brand">
+          <svg class="collab-symbol" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Tria Bioscience">
+            <defs>
+              <linearGradient id="cf-r" x1="67" y1="14" x2="50" y2="71" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3A2608"/>
+                <stop offset="100%" stop-color="#1C1005"/>
+              </linearGradient>
+              <linearGradient id="cf-l" x1="32" y1="14" x2="33" y2="71" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2A1C06"/>
+                <stop offset="100%" stop-color="#140E03"/>
+              </linearGradient>
+              <linearGradient id="cf-b" x1="50" y1="52" x2="50" y2="71" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1A1004"/>
+                <stop offset="100%" stop-color="#0C0802"/>
+              </linearGradient>
+            </defs>
+            <polygon points="50,14 85,71 50,52" fill="url(#cf-r)"/>
+            <polygon points="50,14 15,71 50,52" fill="url(#cf-l)"/>
+            <polygon points="15,71 85,71 50,52" fill="url(#cf-b)"/>
+            <line x1="50" y1="14" x2="85" y2="71" stroke="rgba(80,52,16,0.60)" stroke-width="1.2"/>
+            <line x1="50" y1="14" x2="15" y2="71" stroke="rgba(80,52,16,0.35)" stroke-width="0.9"/>
+            <line x1="15" y1="71" x2="85" y2="71" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+            <line x1="50" y1="52" x2="50" y2="14" stroke="rgba(80,52,16,0.20)" stroke-width="0.7"/>
+            <line x1="50" y1="52" x2="85" y2="71" stroke="rgba(0,0,0,0.25)" stroke-width="0.7"/>
+            <line x1="50" y1="52" x2="15" y2="71" stroke="rgba(0,0,0,0.18)" stroke-width="0.7"/>
+            <circle cx="50" cy="14" r="5.8" fill="#28180A"/>
+            <circle cx="85" cy="71" r="5.2" fill="#1C1006"/>
+            <circle cx="15" cy="71" r="5.2" fill="#1C1006"/>
+            <circle cx="50" cy="52" r="3.2" fill="#2E1C08"/>
+            <circle cx="50" cy="52" r="1.4" fill="rgba(100,64,16,0.6)"/>
+          </svg>
+          <span class="collab-brand-name">TRIA</span>
+          <span class="collab-brand-sub">Bioscience · Brasil</span>
+        </div>
+
+        <div class="collab-divider-line" aria-hidden="true"></div>
+        <span class="collab-sep" aria-hidden="true">×</span>
+        <div class="collab-divider-line" aria-hidden="true"></div>
+
+        <!-- TodoCann: trichome in TodoCann green -->
+        <div class="collab-brand">
+          <svg class="collab-symbol" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" aria-label="TodoCann">
+            <defs>
+              <mask id="tc-hollow">
+                <rect width="100" height="100" fill="white"/>
+                <circle cx="50" cy="35" r="4.5" fill="black"/>
+                <circle cx="50" cy="35" r="4.5" fill="black" transform="rotate(120,50,50)"/>
+                <circle cx="50" cy="35" r="4.5" fill="black" transform="rotate(240,50,50)"/>
+                <circle cx="50" cy="50" r="4.5" fill="black"/>
+              </mask>
+            </defs>
+            <g mask="url(#tc-hollow)" fill="#00C389">
+              <circle cx="50" cy="50" r="8.5"/>
+              <rect x="46.5" y="19" width="7" height="27" rx="3.5"/>
+              <circle cx="50" cy="13" r="8.5"/>
+              <g transform="rotate(120,50,50)">
+                <rect x="46.5" y="19" width="7" height="27" rx="3.5"/>
+                <circle cx="50" cy="13" r="8.5"/>
+              </g>
+              <g transform="rotate(240,50,50)">
+                <rect x="46.5" y="19" width="7" height="27" rx="3.5"/>
+                <circle cx="50" cy="13" r="8.5"/>
+              </g>
+            </g>
+          </svg>
+          <span class="collab-brand-name" style="color:#18120C">TodoCann</span>
+          <span class="collab-brand-sub">Paraguay · Origem</span>
+        </div>
+      </div>
+
+      <p class="collab-desc reveal delay-2">
+        Uma parceria exclusiva que une a expertise clínica da TodoCann no Paraguai
+        com a capilaridade e o conhecimento do mercado brasileiro — para que mais
+        pacientes tenham acesso seguro e eficaz ao cannabis medicinal.
+      </p>
+
+      <div class="collab-tag reveal delay-3">
+        <span class="collab-tag-line" aria-hidden="true"></span>
+        <span class="collab-tag-text">Distribuição Exclusiva · BR · Desde 2025</span>
+        <span class="collab-tag-line" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- BRAND SYSTEM ────────────────────────────────────────────────── -->
+    <section class="brand-system" aria-label="Sistema de marca">
+      <div class="system-header reveal">
+        <h2 class="system-title">Sistema<br>de Marca</h2>
+        <p class="system-desc">Tokens, tipografia e paleta que definem a identidade visual da Tria Bioscience em todos os pontos de contato.</p>
+      </div>
+
+      <div class="token-grid">
+        <div class="token-card reveal delay-1">
+          <p class="token-card-title">Paleta Principal — Tria</p>
+          <div class="color-row">
+            <div class="color-chip" style="background:#080E1C; outline:1px solid rgba(200,137,14,0.3)"></div>
+            <div class="color-info">
+              <span class="color-name">Canvas Navy</span>
+              <span class="color-hex">#080E1C</span>
+            </div>
+          </div>
+          <div class="color-row">
+            <div class="color-chip" style="background:#C8890E"></div>
+            <div class="color-info">
+              <span class="color-name">Amber — Assinatura</span>
+              <span class="color-hex">#C8890E</span>
+            </div>
+          </div>
+          <div class="color-row">
+            <div class="color-chip" style="background:#E09C16"></div>
+            <div class="color-info">
+              <span class="color-name">Gold — CTA / Hover</span>
+              <span class="color-hex">#E09C16</span>
+            </div>
+          </div>
+          <div class="color-row">
+            <div class="color-chip" style="background:#F3EFE7; outline:1px solid rgba(200,137,14,0.2)"></div>
+            <div class="color-info">
+              <span class="color-name">Cream — Collab Surface</span>
+              <span class="color-hex">#F3EFE7</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="token-card reveal delay-2">
+          <p class="token-card-title">Tipografia</p>
+          <div class="type-showcase">
+            <div class="type-item">
+              <span class="type-meta">Display · Syne 800</span>
+              <span class="type-sample-display">Aa Bb Cc 01</span>
+            </div>
+            <div class="type-item">
+              <span class="type-meta">Body · Outfit 400</span>
+              <span class="type-sample-body">Acesso consciente ao cannabis medicinal no Brasil, com base em evidência científica e cuidado humano.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="token-card token-card-wide reveal delay-1">
+          <p class="token-card-title">Paleta Parceria · TodoCann</p>
+          <div class="partner-palette">
+            <div class="partner-chip" style="background:#009CDE"></div>
+            <div class="partner-chip" style="background:#E4002B"></div>
+            <div class="partner-chip" style="background:#00C389"></div>
+          </div>
+          <p class="partner-note">Esta paleta pertence exclusivamente à marca TodoCann e aparece na identidade Tria apenas em elementos de parceria: o RGB stripe no rodapé, a seção de collab e o badge "Powered by TodoCann". Em todo o resto, a Tria usa exclusivamente seu próprio sistema amber + navy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAGLINE ────────────────────────────────────────────────────── -->
+    <section class="tagline-section">
+      <p class="tagline-eyebrow reveal">Posicionamento de Marca</p>
+      <p class="tagline-body reveal delay-2">
+        <strong>Onde a ciência</strong> encontra a cultura —<br>
+        cannabis medicinal <strong>sem barreiras,</strong><br>
+        sem julgamentos, com <strong>evidência.</strong>
+      </p>
+    </section>
+  </main>
+
+  <!-- FOOTER ─────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer">
+      <div class="footer-brand">
+        <svg class="footer-symbol" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M50 14 L85 71 L15 71 Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="14" r="6.5" fill="currentColor"/>
+          <circle cx="85" cy="71" r="6.5" fill="currentColor"/>
+          <circle cx="15" cy="71" r="6.5" fill="currentColor"/>
+          <circle cx="50" cy="52" r="4" fill="currentColor" opacity="0.45"/>
+        </svg>
+        <span class="footer-name">TRIA BIOSCIENCE</span>
+      </div>
+      <span class="footer-copy">© 2025 Tria Bioscience · Parceiro oficial TodoCann</span>
+    </div>
+    <!-- RGB stripe: TodoCann family marker, footer only -->
+    <div class="footer-stripe" role="presentation" aria-label="Família TodoCann"></div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Immediately reveal above-fold hero elements
+    setTimeout(() => {
+      document.querySelectorAll('.hero .reveal').forEach(el => {
+        el.classList.add('visible');
+        io.unobserve(el);
+      });
+    }, 80);
+  </script>
+</body>
+</html>
